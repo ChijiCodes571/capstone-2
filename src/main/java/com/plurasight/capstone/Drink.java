@@ -2,9 +2,11 @@ package com.plurasight.capstone;
 
 public class Drink {
     private String drinkSize;
+    private String drinkFlavour;
 
-    public Drink(String drinkSize){
+    public Drink(String drinkSize, String drinkFlavour){
         this.drinkSize = drinkSize;
+        this.drinkFlavour = drinkFlavour;
     }
 
     public String getDrinkSize() {
