@@ -18,7 +18,8 @@ public class SandwichShop {
             response = scanner.nextLine();
 
             if(response.equals("1")){
-                //display order menu
+                Order currentOrder = new Order(); // to create the order
+                displayOrderMenu(currentOrder); // to pass it to the menu
             }
             else if(response.equals("0")){
                 System.out.println("Exit application");
@@ -29,5 +30,43 @@ public class SandwichShop {
         }while (!response.equals("0"));
 
 
+    }
+
+    // Method for Order Screen
+
+    public static void displayOrderMenu(Order order){
+        String response =" ";
+
+        do{
+            System.out.println("""
+                    Choose any of the options
+                    1. Add sandwich 
+                    2. Add Drink
+                    3. Add Chips
+                    4. Checkout
+                    0. Cancel order
+                    """);
+
+            response = scanner.nextLine();
+
+            if(response.equals("1")){
+                //display add sandwich screen
+            }
+            else if(response.equals("2")){
+                // display add drink screen
+            }
+            else if(response.equals("3")){
+                 // display add chip screen
+            }
+            else if(response.equals("4")){
+                // display checkout screen
+            }
+            else if(response.equals("0")){
+                System.out.println("Your order has been successfully cancelled");
+            }
+            else{
+                System.out.println("Invalid response");
+            }
+        }while(!response.equals("0"));
     }
 }
