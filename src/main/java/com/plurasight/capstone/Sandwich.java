@@ -50,7 +50,10 @@ public class Sandwich {
                         total += t.getPrice(sandwichSize);
                 }
 
-                return total;
+                if (isToasted) {
+                        total += 0.50;
+                }
 
+                return total;
         }
 }
