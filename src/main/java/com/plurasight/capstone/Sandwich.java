@@ -1,19 +1,19 @@
 package com.plurasight.capstone;
 
+import java.util.ArrayList;
+
 public class Sandwich {
 
         private String breadType;
         private int sandwichSize;
-        private String categoryTop;
-        private String toppingType;
         private boolean isToasted;
+        private ArrayList<Toppings>toppings;
 
-        public Sandwich (String breadType,int sandwichSize, String categoryTop, String toppingType, boolean isToasted ){
+        public Sandwich (String breadType,int sandwichSize, boolean isToasted ){
                 this.breadType = breadType;
                 this.sandwichSize =sandwichSize;
-                this. categoryTop = categoryTop;
-                this.toppingType = toppingType;
                 this.isToasted = isToasted;
+                this.toppings = new ArrayList<>();
 
         }
 
@@ -21,39 +21,36 @@ public class Sandwich {
                 return breadType;
         }
 
-        public void setBreadType(String breadType) {
-                this.breadType = breadType;
-        }
-
         public int getSandwichSize() {
                 return sandwichSize;
         }
 
-        public void setSandwichSize(int sandwichSize) {
-                this.sandwichSize = sandwichSize;
-        }
-
-        public String getCategoryTop() {
-                return categoryTop;
-        }
-
-        public void setCategoryTop(String categoryTop) {
-                this.categoryTop = categoryTop;
-        }
-
-        public String getToppingType() {
-                return toppingType;
-        }
-
-        public void setToppingType(String toppingType) {
-                this.toppingType = toppingType;
+        public ArrayList<Toppings> getToppings() {
+                return toppings;
         }
 
         public boolean isToasted() {
                 return isToasted;
         }
 
-        public void setToasted(boolean toasted) {
-                isToasted = toasted;
+        public double getPrice() {
+                double  total = 0;
+
+                if (sandwichSize == 4) {
+                        total += 5.50;
+                }
+                else if (sandwichSize == 8) {
+                        total += 7.00;
+                }
+                else if (sandwichSize == 12){
+                        total += 8.50;
+                }
+
+                for (Toppings t : toppings) {
+                        total += t.getPrice(sandwichSize);
+                }
+
+                return total;
+
         }
 }
