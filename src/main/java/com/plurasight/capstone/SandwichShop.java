@@ -50,7 +50,7 @@ public class SandwichShop {
             response = scanner.nextLine();
 
             if(response.equals("1")){
-                //display add sandwich screen
+                displayAddSandwich(order);
             }
             else if(response.equals("2")){
                 // display add drink screen
@@ -69,4 +69,52 @@ public class SandwichShop {
             }
         }while(!response.equals("0"));
     }
+
+    // Add sandwich screen
+
+    public static void displayAddSandwich(Order order) {
+
+        // Get Bread
+        System.out.println("Select Bread: 1. White 2. Wheat 3. Rye 4. Wrap");
+        String breadChoice = scanner.nextLine();
+        String breadType = " ";
+
+        if(breadChoice.equals("1")){
+            breadType = "White";
+        }
+        else if(breadChoice.equals ("2")){
+            breadType = "Wheat";
+        }
+        else if(breadChoice.equals ("3")){
+            breadType = "Rye";
+        }
+        else if(breadChoice.equals ("4")){
+            breadType = "Wrap";
+        }
+
+        // Get size
+
+        System.out.println("Select size: 4, 8, or 12 inches");
+        int size = Integer.parseInt(scanner.nextLine());
+
+        // Get Toasted
+        System.out.println("Toasted? (Yes or No)");
+        boolean toasted = scanner.nextLine().equalsIgnoreCase("yes");
+
+        // Create Object
+        Sandwich mySandwich = new Sandwich(breadType, size, toasted);
+
+        //Handle Toppings
+
+        //Add to order
+        order.addSandwich(mySandwich);
+        System.out.println("Sandwich added!");
+
+
+
+
+
+    }
+
+
 }
