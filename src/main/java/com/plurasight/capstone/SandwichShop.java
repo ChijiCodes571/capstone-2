@@ -70,84 +70,68 @@ public class SandwichShop {
         }while(!response.equals("0"));
     }
 
-    // Add sandwich screen
+    //ORDER SCREEN
 
     public static void displayAddSandwich(Order order) {
 
         // Get Bread
         System.out.println("Select Bread: 1. White 2. Wheat 3. Rye 4. Wrap");
         String breadChoice = scanner.nextLine();
-        String breadType = " ";
+        String breadType = "";
 
-        if(breadChoice.equals("1")){
+        if (breadChoice.equals("1")) {
             breadType = "White";
         }
-        else if(breadChoice.equals ("2")){
+        else if (breadChoice.equals("2")) {
             breadType = "Wheat";
         }
-        else if(breadChoice.equals ("3")){
+        else if (breadChoice.equals("3")) {
             breadType = "Rye";
         }
-        else if(breadChoice.equals ("4")){
+        else if (breadChoice.equals("4")) {
             breadType = "Wrap";
         }
 
-        //Handle Toppings
+        // Handle Meat Selection
         System.out.println("""
-                Choose your premuim topping:
-                1. Steak
-                2. Ham
-                3. Salami
-                4.roast beef
-                5. Chicken
-                6. Bacon
-                """);
+            Choose your premium topping:
+            1. Steak
+            2. Ham
+            3. Salami
+            4. Roast Beef
+            5. Chicken
+            6. Bacon
+            """);
+
         String toppingChoice = scanner.nextLine();
-        String toppingType = " ";
+        String toppingType = "";
 
-        double p4 = 0.0;
-        double p8= 0.0;
-        double p12 = 0.0;
+        double p4 = 1.00;
+        double p8 = 2.00;
+        double p12 = 3.00;
 
-        if(toppingChoice.equals("1")){
+        double extraP4 = 0.50;
+        double extraP8 = 1.0;
+        double extraP12 = 1.50;
+
+        if (toppingChoice.equals("1")) {
             toppingType = "Steak";
-            p4 = 3.50;
-            p8 = 4.50;
-            p12 = 5.50;
         }
-        else if(toppingChoice.equals("2")){
+        else if (toppingChoice.equals("2")) {
             toppingType = "Ham";
-            p4 = 3.50;
-            p8 = 4.50;
-            p12 = 5.50;
         }
-        else if(toppingChoice.equals("3")){
+        else if (toppingChoice.equals("3")) {
             toppingType = "Salami";
-            p4 = 3.50;
-            p8 = 4.50;
-            p12 = 5.50;
         }
-        else if(toppingChoice.equals("4")){
-            toppingType = "Roasted Beef";
+        else if (toppingChoice.equals("4")) {
+            toppingType = "Roast Beef";
         }
-        else if(toppingChoice.equals("5")){
+        else if (toppingChoice.equals("5")) {
             toppingType = "Chicken";
-            p4 = 3.50;
-            p8 = 4.50;
-            p12 = 5.50;
         }
-        else if(toppingChoice.equals("6")){
+        else if (toppingChoice.equals("6")) {
             toppingType = "Bacon";
-            p4 = 3.50;
-            p8 = 4.50;
-            p12 = 5.50;
         }
-
-        //create toppings object
-
-        Toppings myTopping = new Toppings(toppingType, p4, p8, p12);
-
-
 
         // Get size
         System.out.println("Select size: 4, 8, or 12 inches");
@@ -157,17 +141,19 @@ public class SandwichShop {
         System.out.println("Toasted? (Yes or No)");
         boolean toasted = scanner.nextLine().equalsIgnoreCase("yes");
 
-        // Create Object
-        Sandwich mySandwich = new Sandwich(breadType, size, toasted, myTopping);
+        // Create Sandwich
+        Sandwich mySandwich = new Sandwich(breadType, size, toasted);
 
-        //Add to order
+        // Create Meat object
+        Meat myMeat = new Meat(toppingType, p4, p8, p12, extraP4, extraP8, extraP12);
+
+        // Add meat to sandwich
+        mySandwich.addTopping(myMeat);
+
+        // Add sandwich to order
         order.addSandwich(mySandwich);
+
         System.out.println("Sandwich added!");
-
-
-
-
-
     }
 
 
