@@ -8,12 +8,14 @@ public class Sandwich {
         private int sandwichSize;
         private boolean isToasted;
         private ArrayList<Toppings>toppings;
+        private ArrayList<Toppings> extraToppings;
 
-        public Sandwich (String breadType,int sandwichSize, boolean isToasted,Toppings toppings ){
+        public Sandwich (String breadType,int sandwichSize, boolean isToasted){
                 this.breadType = breadType;
                 this.sandwichSize =sandwichSize;
                 this.isToasted = isToasted;
                 this.toppings = new ArrayList<>();
+                this.extraToppings = new ArrayList<>();
 
         }
 
@@ -27,6 +29,14 @@ public class Sandwich {
 
         public ArrayList<Toppings> getToppings() {
                 return toppings;
+        }
+
+        public void addTopping(Toppings topping) {
+                toppings.add(topping);
+        }
+
+        public void addExtraTopping(Toppings extraTopping) {
+                extraToppings.add(extraTopping);
         }
 
         public boolean isToasted() {
@@ -50,8 +60,8 @@ public class Sandwich {
                         total += t.getPrice(sandwichSize);
                 }
 
-                if (isToasted) {
-                        total += 0.50;
+                for(Toppings extraTopping : extraToppings){
+                        total  += extraTopping.getExtraPrice(sandwichSize);
                 }
 
                 return total;
