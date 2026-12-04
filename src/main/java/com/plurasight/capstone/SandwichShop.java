@@ -150,10 +150,100 @@ public class SandwichShop {
         // Add meat to sandwich
         mySandwich.addTopping(myMeat);
 
+        //Asking about extra meat
+        addExtraMeat(mySandwich, myMeat);
+
         // Add sandwich to order
         order.addSandwich(mySandwich);
 
         System.out.println("Sandwich added!");
+    }
+
+
+    public static void addMeats(Sandwich sandwich) {
+
+        String response = "yes";
+
+        while (response.equalsIgnoreCase("yes")) {
+
+            System.out.println("""
+                Choose your meat:
+                1. Steak
+                2. Ham
+                3. Salami
+                4. Roast Beef
+                5. Chicken
+                6. Bacon
+                """);
+
+            String choice = scanner.nextLine();
+
+            String name = "";
+
+            if (choice.equals("1")) {
+                name = "Steak";
+            }
+            else if (choice.equals("2")) {
+                name = "Ham";
+            }
+            else if (choice.equals("3")) {
+                name = "Salami";
+            }
+            else if (choice.equals("4")) {
+                name = "Roast Beef";
+            }
+            else if (choice.equals("5")) {
+                name = "Chicken";
+            }
+            else if (choice.equals("6")) {
+                name = "Bacon";
+            }
+            else {
+                System.out.println("Invalid selection.");
+                continue;
+            }
+
+            Meat meat = new Meat(
+                    name,
+                    1.00, 2.00, 3.00,
+                    0.50, 1.00, 1.50
+            );
+
+            // Add regular meat
+            sandwich.addTopping(meat);
+
+            // Ask about extra portions
+            addExtraMeat(sandwich, meat);
+
+            System.out.println("Would you like to add another meat? (Yes or No)");
+            response = scanner.nextLine();
+        }
+    }
+
+
+
+
+    public static void addExtraMeat(Sandwich sandwich, Meat meat) {
+
+        System.out.println("Would you like extra meat? (Yes or No)");
+        String response = scanner.nextLine();
+
+        if (response.equalsIgnoreCase("yes")) {
+
+            System.out.println("How many extra portions? (1 or 2)");
+            int quantity = Integer.parseInt(scanner.nextLine());
+
+            if (quantity >= 1 && quantity <= 2) {
+                for (int i = 0; i < quantity; i++) {
+                    sandwich.addExtraTopping(meat);
+                }
+
+                System.out.println("Extra meat added!");
+            }
+            else {
+                System.out.println("Invalid quantity. Please select 1 or 2.");
+            }
+        }
     }
 
 
