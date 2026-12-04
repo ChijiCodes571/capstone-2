@@ -1,5 +1,10 @@
 package com.plurasight.capstone;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class SandwichShop {
@@ -53,13 +58,13 @@ public class SandwichShop {
                 displayAddSandwich(order);
             }
             else if(response.equals("2")){
-                // display add drink screen
+                addDrink(order);
             }
             else if(response.equals("3")){
-                 // display add chip screen
+                 addChip(order);
             }
             else if(response.equals("4")){
-                // display checkout screen
+                displayCheckout(order);
             }
             else if(response.equals("0")){
                 System.out.println("Your order has been successfully cancelled");
@@ -72,10 +77,18 @@ public class SandwichShop {
 
     //ORDER SCREEN
 
+
     public static void displayAddSandwich(Order order) {
 
         // Get Bread
-        System.out.println("Select Bread: 1. White 2. Wheat 3. Rye 4. Wrap");
+        System.out.println("""
+            Select Bread:
+            1. White
+            2. Wheat
+            3. Rye
+            4. Wrap
+            """);
+
         String breadChoice = scanner.nextLine();
         String breadType = "";
 
@@ -91,51 +104,19 @@ public class SandwichShop {
         else if (breadChoice.equals("4")) {
             breadType = "Wrap";
         }
-
-        // Handle Meat Selection
-        System.out.println("""
-            Choose your premium topping:
-            1. Steak
-            2. Ham
-            3. Salami
-            4. Roast Beef
-            5. Chicken
-            6. Bacon
-            """);
-
-        String toppingChoice = scanner.nextLine();
-        String toppingType = "";
-
-        double p4 = 1.00;
-        double p8 = 2.00;
-        double p12 = 3.00;
-
-        double extraP4 = 0.50;
-        double extraP8 = 1.0;
-        double extraP12 = 1.50;
-
-        if (toppingChoice.equals("1")) {
-            toppingType = "Steak";
-        }
-        else if (toppingChoice.equals("2")) {
-            toppingType = "Ham";
-        }
-        else if (toppingChoice.equals("3")) {
-            toppingType = "Salami";
-        }
-        else if (toppingChoice.equals("4")) {
-            toppingType = "Roast Beef";
-        }
-        else if (toppingChoice.equals("5")) {
-            toppingType = "Chicken";
-        }
-        else if (toppingChoice.equals("6")) {
-            toppingType = "Bacon";
+        else {
+            System.out.println("Invalid bread selection.");
+            return;
         }
 
         // Get size
         System.out.println("Select size: 4, 8, or 12 inches");
         int size = Integer.parseInt(scanner.nextLine());
+
+        if (size != 4 && size != 8 && size != 12) {
+            System.out.println("Invalid sandwich size.");
+            return;
+        }
 
         // Get Toasted
         System.out.println("Toasted? (Yes or No)");
@@ -144,14 +125,11 @@ public class SandwichShop {
         // Create Sandwich
         Sandwich mySandwich = new Sandwich(breadType, size, toasted);
 
-        // Create Meat object
-        Meat myMeat = new Meat(toppingType, p4, p8, p12, extraP4, extraP8, extraP12);
+        // Add meat selections
+        addMeats(mySandwich);
 
-        // Add meat to sandwich
-        mySandwich.addTopping(myMeat);
-
-        //Asking about extra meat
-        addExtraMeat(mySandwich, myMeat);
+        // Add cheese selection
+        addCheese(mySandwich);
 
         // Add sandwich to order
         order.addSandwich(mySandwich);
@@ -221,6 +199,73 @@ public class SandwichShop {
     }
 
 
+    public static void addCheese(Sandwich sandwich) {
+
+        String response = "yes";
+
+        while (response.equalsIgnoreCase("yes")) {
+
+            System.out.println("""
+                Choose your cheese:
+                1. American
+                2. Provolone
+                3. Cheddar
+                4. Swiss
+                """);
+
+            String choice = scanner.nextLine();
+
+            String name = "";
+
+            if (choice.equals("1")) {
+                name = "American";
+            }
+            else if (choice.equals("2")) {
+                name = "Provolone";
+            }
+            else if (choice.equals("3")) {
+                name = "Cheddar";
+            }
+            else if (choice.equals("4")) {
+                name = "Swiss";
+            }
+            else {
+                System.out.println("Invalid selection.");
+                continue;
+            }
+
+            Cheese cheese = new Cheese(
+                    name,
+                    0.75, 1.50, 2.25,
+                    0.30, 0.60, 0.90
+            );
+
+            sandwich.addTopping(cheese);
+
+            System.out.println("Would you like extra cheese? (Yes or No)");
+            String extraResponse = scanner.nextLine();
+
+            if (extraResponse.equalsIgnoreCase("yes")) {
+                System.out.println("How many extra portions? (1 or 2)");
+                int quantity = Integer.parseInt(scanner.nextLine());
+
+                if (quantity >= 1 && quantity <= 2) {
+                    for (int i = 0; i < quantity; i++) {
+                        sandwich.addExtraTopping(cheese);
+                    }
+
+                    System.out.println("Extra cheese added!");
+                }
+                else {
+                    System.out.println("Invalid quantity.");
+                }
+            }
+
+            System.out.println("Would you like to add another cheese? (Yes or No)");
+            response = scanner.nextLine();
+        }
+    }
+
 
 
     public static void addExtraMeat(Sandwich sandwich, Meat meat) {
@@ -248,6 +293,7 @@ public class SandwichShop {
 
     }
 
+    //add drink
     public static void addDrink(Order order) {
         System.out.println("""
             Choose drink size:
@@ -296,6 +342,151 @@ public class SandwichShop {
 
         System.out.println("Drink added!");
     }
+
+
+    // add chip
+    public static void addChip(Order order) {
+        System.out.println("""
+            Choose your chips:
+            1. Original
+            2. BBQ
+            3. Sour Cream
+            4. Salt and Vinegar
+            """);
+
+        String choice = scanner.nextLine();
+        String chipSize = "";
+
+        if (choice.equals("1")) {
+            chipSize = "Original";
+        } else if (choice.equals("2")) {
+            chipSize = "BBQ";
+        } else if (choice.equals("3")) {
+            chipSize = "Sour Cream";
+        } else if (choice.equals("4")) {
+            chipSize = "Salt and Vinegar";
+        } else {
+            System.out.println("Invalid selection.");
+            return;
+        }
+
+        Chip chip = new Chip(chipSize);
+        order.addChip(chip);
+
+        System.out.println("Chips added!");
+    }
+
+    // Checkout screen
+    public static void displayCheckout(Order order) {
+
+        System.out.println("\n========== ORDER SUMMARY ==========");
+
+        // Display sandwiches
+        for (Sandwich sandwich : order.getSandwiches()) {
+
+            System.out.println("\nSandwich:");
+            System.out.println("Bread: " + sandwich.getBreadType());
+            System.out.println("Size: " + sandwich.getSandwichSize() + " inches");
+            System.out.println("Toasted: " + sandwich.isToasted());
+
+            System.out.println("Toppings:");
+            for (Toppings topping : sandwich.getToppings()) {
+                System.out.println("- " + topping.getToppingName());
+            }
+
+            System.out.println("Extra toppings:");
+            for (Toppings topping : sandwich.getExtraToppings()) {
+                System.out.println("- " + topping.getToppingName());
+            }
+
+            System.out.printf("Sandwich price: $%.2f%n", sandwich.getPrice());
+        }
+
+        // Display drinks
+        for (Drink drink : order.getDrinks()) {
+            System.out.println("\nDrink: " + drink.getDrinkSize()
+                    + " " + drink.getDrinkFlavour());
+            System.out.printf("Price: $%.2f%n", drink.getPrice());
+        }
+
+        // Display chips
+        for (Chip chip : order.getChips()) {
+            System.out.println("\nChips: " + chip.getChipSize());
+            System.out.printf("Price: $%.2f%n", chip.getPrice());
+        }
+
+        // Display total
+        System.out.println("\n===================================");
+        System.out.printf("TOTAL: $%.2f%n", order.calculateTotal());
+
+        System.out.println(); //in order to have spacing
+        System.out.println("Would you like to confirm your order? (Yes/No)");
+
+        String confirmation = scanner.nextLine();
+
+        if (confirmation.equalsIgnoreCase("yes")) {
+            saveReceipt(order);
+            System.out.println("Your order has been confirmed!");
+        }
+        else {
+            System.out.println("Your order has been cancelled.");
+        }
+    }
+
+    // save receipt
+
+    public static void saveReceipt(Order order) {
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+
+        String fileName = LocalDateTime.now().format(formatter) + ".txt";
+
+        File receiptFile = new File("receipts", fileName);
+
+        try (FileWriter writer = new FileWriter(receiptFile)) {
+
+            writer.write("========== RECEIPT ==========\n\n");
+
+            for (Sandwich sandwich : order.getSandwiches()) {
+                writer.write(sandwich.getSandwichSize() + "-inch "
+                        + sandwich.getBreadType() + " sandwich\n");
+
+                writer.write("Toasted: " + sandwich.isToasted() + "\n");
+
+                writer.write("Toppings:\n");
+                for (Toppings topping : sandwich.getToppings()) {
+                    writer.write("- " + topping.getToppingName() + "\n");
+                }
+
+                writer.write("Extra toppings:\n");
+                for (Toppings topping : sandwich.getExtraToppings()) {
+                    writer.write("- " + topping.getToppingName() + "\n");
+                }
+
+                writer.write("Sandwich price: $" + sandwich.getPrice() + "\n\n");
+            }
+
+            for (Drink drink : order.getDrinks()) {
+                writer.write(drink.getDrinkSize() + " "
+                        + drink.getDrinkFlavour() + "\n");
+                writer.write("Price: $" + drink.getPrice() + "\n\n");
+            }
+
+            for (Chip chip : order.getChips()) {
+                writer.write(chip.getChipSize() + " chips\n");
+                writer.write("Price: $" + chip.getPrice() + "\n\n");
+            }
+
+            writer.write("Total: $" + order.calculateTotal());
+
+            System.out.println("Receipt saved successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Unable to save receipt: " + e.getMessage());
+        }
+    }
+
 
 
 }
