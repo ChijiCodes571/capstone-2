@@ -244,6 +244,57 @@ public class SandwichShop {
                 System.out.println("Invalid quantity. Please select 1 or 2.");
             }
         }
+
+
+    }
+
+    public static void addDrink(Order order) {
+        System.out.println("""
+            Choose drink size:
+            1. Small - $2.00
+            2. Medium - $2.50
+            3. Large - $3.00
+            """);
+
+        String sizeChoice = scanner.nextLine();
+        String drinkSize = "";
+
+        if (sizeChoice.equals("1")) {
+            drinkSize = "Small";
+        } else if (sizeChoice.equals("2")) {
+            drinkSize = "Medium";
+        } else if (sizeChoice.equals("3")) {
+            drinkSize = "Large";
+        } else {
+            System.out.println("Invalid selection.");
+            return;
+        }
+
+        System.out.println("""
+            Choose drink flavour:
+            1. Coke
+            2. Sprite
+            3. Fanta
+            """);
+
+        String flavourChoice = scanner.nextLine();
+        String drinkFlavour = "";
+
+        if (flavourChoice.equals("1")) {
+            drinkFlavour = "Coke";
+        } else if (flavourChoice.equals("2")) {
+            drinkFlavour = "Sprite";
+        } else if (flavourChoice.equals("3")) {
+            drinkFlavour = "Fanta";
+        } else {
+            System.out.println("Invalid selection.");
+            return;
+        }
+
+        Drink drink = new Drink(drinkSize, drinkFlavour);
+        order.addDrink(drink);
+
+        System.out.println("Drink added!");
     }
 
 
