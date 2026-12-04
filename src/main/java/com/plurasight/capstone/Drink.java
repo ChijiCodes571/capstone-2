@@ -13,15 +13,15 @@ public class Drink {
         return drinkSize;
     }
 
-    public void setDrinkSize(String drinkSize) {
-        this.drinkSize = drinkSize;
+    public String getDrinkFlavour() {
+        return drinkFlavour;
     }
 
     public double getPrice(){
         if(drinkSize.equals("Small")){
             return 2.00;
         }
-        else if (drinkSize.equals ("Meduim")) {
+        else if (drinkSize.equals ("Medium")) {
             return 2.50;
         }
         else{

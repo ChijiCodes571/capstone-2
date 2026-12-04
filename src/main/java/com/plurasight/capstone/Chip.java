@@ -11,9 +11,6 @@ public class Chip {
         return chipSize;
     }
 
-    public void setChipSize(String chipSize) {
-        this.chipSize = chipSize;
-    }
 
     public double getPrice(){
          return 1.50;
