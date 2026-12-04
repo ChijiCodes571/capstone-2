@@ -9,7 +9,7 @@ public class Sandwich {
         private boolean isToasted;
         private ArrayList<Toppings>toppings;
 
-        public Sandwich (String breadType,int sandwichSize, boolean isToasted ){
+        public Sandwich (String breadType,int sandwichSize, boolean isToasted,Toppings toppings ){
                 this.breadType = breadType;
                 this.sandwichSize =sandwichSize;
                 this.isToasted = isToasted;
