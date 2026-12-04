@@ -1,0 +1,22 @@
+========== RECEIPT ==========
+
+4-inch White sandwich
+Toasted: true
+Toppings:
+- Steak
+- Chicken
+- American
+- Lettuce
+- Thousand Island
+Extra toppings:
+- Steak
+- Steak
+Sandwich price: $9.25
+
+Small Fanta
+Price: $2.0
+
+BBQ chips
+Price: $1.5
+
+Total: $12.75

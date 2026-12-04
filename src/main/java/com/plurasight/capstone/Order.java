@@ -8,10 +8,12 @@ public class Order {
     private ArrayList<Drink> drinks;
     private ArrayList<Chip> chips;
 
+
     public Order() {
         this.sandwiches = new ArrayList<>();
         this.drinks = new ArrayList<>();
         this.chips = new ArrayList<>();
+
     }
 
     public void addSandwich(Sandwich sandwich) {
@@ -25,6 +27,20 @@ public class Order {
     public void addChip(Chip chip) {
         this.chips.add(chip);
     }
+
+    public ArrayList<Sandwich> getSandwiches() {
+        return sandwiches;
+    }
+
+    public ArrayList<Drink> getDrinks() {
+        return drinks;
+    }
+
+    public ArrayList<Chip> getChips() {
+        return chips;
+    }
+
+
     public double calculateTotal(){
         double price = 0;
 
@@ -39,6 +55,7 @@ public class Order {
         for(Sandwich sandwich : sandwiches){
             price += sandwich.getPrice();
         }
+
         return price;
     }
 

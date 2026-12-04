@@ -31,6 +31,10 @@ public class Sandwich {
                 return toppings;
         }
 
+        public ArrayList<Toppings> getExtraToppings() {
+                return extraToppings;
+        }
+
         public void addTopping(Toppings topping) {
                 toppings.add(topping);
         }
@@ -38,6 +42,8 @@ public class Sandwich {
         public void addExtraTopping(Toppings extraTopping) {
                 extraToppings.add(extraTopping);
         }
+
+
 
         public boolean isToasted() {
                 return isToasted;

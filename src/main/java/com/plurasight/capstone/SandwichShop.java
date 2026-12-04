@@ -64,7 +64,16 @@ public class SandwichShop {
                  addChip(order);
             }
             else if(response.equals("4")){
-                displayCheckout(order);
+                if (order.getSandwiches().isEmpty()
+                        && order.getDrinks().isEmpty()
+                        && order.getChips().isEmpty()) {
+
+                    System.out.println("Your order is empty. Please add an item.");
+
+                } else {
+                    displayCheckout(order);
+                    response = "0";
+                }
             }
             else if(response.equals("0")){
                 System.out.println("Your order has been successfully cancelled");
@@ -130,6 +139,12 @@ public class SandwichShop {
 
         // Add cheese selection
         addCheese(mySandwich);
+
+        //Add otherTopping to selection
+        addOtherToppings(mySandwich);
+
+        //Add sauce to  selection
+        addSauces(mySandwich);
 
         // Add sandwich to order
         order.addSandwich(mySandwich);
@@ -265,6 +280,125 @@ public class SandwichShop {
             response = scanner.nextLine();
         }
     }
+
+
+    public static void addOtherToppings(Sandwich sandwich) {
+
+        String response = "yes";
+
+        while (response.equalsIgnoreCase("yes")) {
+
+            System.out.println("""
+                Choose your topping:
+                1. Lettuce
+                2. Peppers
+                3. Onions
+                4. Tomatoes
+                5. Jalapenos
+                6. Cucumbers
+                7. Pickles
+                8. Guacamole
+                9. Mushrooms
+                """);
+
+            String choice = scanner.nextLine();
+            String name = "";
+
+            if (choice.equals("1")) {
+                name = "Lettuce";
+            } else if (choice.equals("2")) {
+                name = "Peppers";
+            } else if (choice.equals("3")) {
+                name = "Onions";
+            } else if (choice.equals("4")) {
+                name = "Tomatoes";
+            } else if (choice.equals("5")) {
+                name = "Jalapenos";
+            } else if (choice.equals("6")) {
+                name = "Cucumbers";
+            } else if (choice.equals("7")) {
+                name = "Pickles";
+            } else if (choice.equals("8")) {
+                name = "Guacamole";
+            } else if (choice.equals("9")) {
+                name = "Mushrooms";
+            } else {
+                System.out.println("Invalid selection.");
+                continue;
+            }
+
+            OtherTopping topping = new OtherTopping(
+                    name, 0, 0, 0, 0, 0, 0
+            );
+
+            sandwich.addTopping(topping);
+
+            System.out.println("Would you like extra " + name + "? (Yes or No)");
+            String extraResponse = scanner.nextLine();
+
+            if (extraResponse.equalsIgnoreCase("yes")) {
+                OtherTopping extraTopping = new OtherTopping(
+                        name, 0, 0, 0, 0, 0, 0
+                );
+
+                sandwich.addExtraTopping(extraTopping);
+                System.out.println("Extra topping added!");
+            }
+
+            System.out.println("Would you like another topping? (Yes or No)");
+            response = scanner.nextLine();
+        }
+    }
+
+
+    public static void addSauces(Sandwich sandwich) {
+
+        String response = "yes";
+
+        while (response.equalsIgnoreCase("yes")) {
+
+            System.out.println("""
+                Choose your sauce:
+                1. Mayo
+                2. Mustard
+                3. Ketchup
+                4. Italian
+                5. Thousand Island
+                6. Vinaigrette
+                """);
+
+            String choice = scanner.nextLine();
+            String name = "";
+
+            if (choice.equals("1")) {
+                name = "Mayo";
+            } else if (choice.equals("2")) {
+                name = "Mustard";
+            } else if (choice.equals("3")) {
+                name = "Ketchup";
+            } else if (choice.equals("4")) {
+                name = "Italian";
+            } else if (choice.equals("5")) {
+                name = "Thousand Island";
+            } else if (choice.equals("6")) {
+                name = "Vinaigrette";
+            } else {
+                System.out.println("Invalid selection.");
+                continue;
+            }
+
+            Sauces sauce = new Sauces(
+                    name, 0, 0, 0, 0, 0, 0
+            );
+
+            sandwich.addTopping(sauce);
+
+            System.out.println("Would you like another sauce? (Yes or No)");
+            response = scanner.nextLine();
+        }
+    }
+
+
 
 
 

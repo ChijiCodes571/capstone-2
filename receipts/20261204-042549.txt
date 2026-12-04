@@ -1,0 +1,17 @@
+========== RECEIPT ==========
+
+8-inch White sandwich
+Toasted: true
+Toppings:
+- Steak
+Extra toppings:
+- Steak
+Sandwich price: $10.0
+
+Medium Fanta
+Price: $2.5
+
+BBQ chips
+Price: $1.5
+
+Total: $14.0
