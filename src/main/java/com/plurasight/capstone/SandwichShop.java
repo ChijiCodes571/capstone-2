@@ -92,8 +92,64 @@ public class SandwichShop {
             breadType = "Wrap";
         }
 
-        // Get size
+        //Handle Toppings
+        System.out.println("""
+                Choose your premuim topping:
+                1. Steak
+                2. Ham
+                3. Salami
+                4.roast beef
+                5. Chicken
+                6. Bacon
+                """);
+        String toppingChoice = scanner.nextLine();
+        String toppingType = " ";
 
+        double p4 = 0.0;
+        double p8= 0.0;
+        double p12 = 0.0;
+
+        if(toppingChoice.equals("1")){
+            toppingType = "Steak";
+            p4 = 3.50;
+            p8 = 4.50;
+            p12 = 5.50;
+        }
+        else if(toppingChoice.equals("2")){
+            toppingType = "Ham";
+            p4 = 3.50;
+            p8 = 4.50;
+            p12 = 5.50;
+        }
+        else if(toppingChoice.equals("3")){
+            toppingType = "Salami";
+            p4 = 3.50;
+            p8 = 4.50;
+            p12 = 5.50;
+        }
+        else if(toppingChoice.equals("4")){
+            toppingType = "Roasted Beef";
+        }
+        else if(toppingChoice.equals("5")){
+            toppingType = "Chicken";
+            p4 = 3.50;
+            p8 = 4.50;
+            p12 = 5.50;
+        }
+        else if(toppingChoice.equals("6")){
+            toppingType = "Bacon";
+            p4 = 3.50;
+            p8 = 4.50;
+            p12 = 5.50;
+        }
+
+        //create toppings object
+
+        Toppings myTopping = new Toppings(toppingType, p4, p8, p12);
+
+
+
+        // Get size
         System.out.println("Select size: 4, 8, or 12 inches");
         int size = Integer.parseInt(scanner.nextLine());
 
@@ -102,9 +158,7 @@ public class SandwichShop {
         boolean toasted = scanner.nextLine().equalsIgnoreCase("yes");
 
         // Create Object
-        Sandwich mySandwich = new Sandwich(breadType, size, toasted);
-
-        //Handle Toppings
+        Sandwich mySandwich = new Sandwich(breadType, size, toasted, myTopping);
 
         //Add to order
         order.addSandwich(mySandwich);
