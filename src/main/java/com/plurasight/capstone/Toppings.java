@@ -2,27 +2,33 @@ package com.plurasight.capstone;
 
 public class Toppings {
 
-    private String name;
+    private String toppingName;
     private double price4Inch;
     private double price8Inch;
     private double price12Inch;
 
-    public Toppings(String name, double p4, double p8, double p12) {
-        this.name = name;
-        this.price4Inch = p4;
-        this.price8Inch = p8;
-        this.price12Inch = p12;
+    public Toppings(String toppingName, double price4Inch,
+                    double price8Inch, double price12Inch) {
+
+        this.toppingName = toppingName;
+        this.price4Inch = price4Inch;
+        this.price8Inch = price8Inch;
+        this.price12Inch = price12Inch;
     }
 
-    public String getName() {
-        return name;
+    public String getToppingName() {
+        return toppingName;
     }
 
-    public double getPrice(int size){
-        if(size == 4) return price4Inch;
-        if (size == 8) return price8Inch;
-        return price12Inch;
+    public double getPrice(int sandwichSize) {
+        if (sandwichSize == 4) {
+            return price4Inch;
+        } else if (sandwichSize == 8) {
+            return price8Inch;
+        } else if (sandwichSize == 12) {
+            return price12Inch;
+        }
+
+        return 0;
     }
-
-
 }
